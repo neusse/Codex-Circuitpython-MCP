@@ -1,14 +1,31 @@
-# Codex CircuitPython MCP
+<p align="center">
+  <img src="docs/assets/circuitpython-mcp-banner.svg" alt="Codex CircuitPython MCP banner">
+</p>
 
-This project is a starter MCP server for giving Codex controlled access to local CircuitPython boards across Windows, Linux, and macOS.
+<h1 align="center">Codex CircuitPython MCP</h1>
 
-The first target is practical board support across Windows, Linux, and macOS:
+<p align="center">
+  <strong>Give Codex a clean, guarded control surface for CircuitPython boards.</strong>
+</p>
 
-- discover mounted `CIRCUITPY` drives
-- discover USB serial ports that may belong to CircuitPython boards
-- read and write files on mounted CircuitPython drives with path confinement
-- interrupt, reset, and read serial output from the board
-- provide a small MCP surface that can be connected to Codex or another MCP client
+<p align="center">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-FastMCP-00B894?style=for-the-badge">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-4C6FFF?style=for-the-badge">
+  <img alt="CircuitPython" src="https://img.shields.io/badge/CircuitPython-CIRCUITPY-8DFFB0?style=for-the-badge">
+</p>
+
+This project is a starter MCP server for controlled access to CircuitPython boards across Windows, Linux, and macOS. It is built for the common edit-deploy-reset loop: inspect the board, update files, read serial output, and recover quickly when code needs to be interrupted.
+
+## What It Does
+
+| Capability | What Codex can do |
+| --- | --- |
+| Board discovery | Find mounted `CIRCUITPY` drives and matching serial ports. |
+| Safe file access | Read, list, and write files without escaping the board root. |
+| Fast deploys | Replace `code.py` or deploy a specific support file. |
+| Serial control | Read serial output, interrupt running code, and soft-reset the board. |
+| Cross-platform shape | Keep the same MCP tools while swapping OS-specific discovery adapters. |
 
 The shared project chat was available only as a title and generic metadata; the conversation body was not exposed by the public page. This repo therefore starts from the implied board-control goal and keeps the scope narrow until the missing details are pasted or otherwise made available.
 

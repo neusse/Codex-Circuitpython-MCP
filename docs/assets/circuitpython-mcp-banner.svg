@@ -1,0 +1,65 @@
+<svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Codex CircuitPython MCP</title>
+  <desc id="desc">A stylized banner showing Codex connected through MCP to a CircuitPython board.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="0.45" stop-color="#10263A"/>
+      <stop offset="1" stop-color="#0B3B3D"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="286" y1="212" x2="1007" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69E6FF"/>
+      <stop offset="0.52" stop-color="#8DFFB0"/>
+      <stop offset="1" stop-color="#FFD166"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.45 0 0 0 0 1 0 0 0 0 0.82 0 0 0 0.7 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#grid)"/>
+  <path d="M-40 328C126 262 202 388 344 314C473 247 495 104 641 146C759 180 794 293 922 265C1047 238 1118 93 1328 147" stroke="#8DFFB0" stroke-opacity="0.18" stroke-width="44"/>
+  <path d="M-18 88C130 137 219 55 351 95C521 146 510 282 663 285C831 289 837 151 999 122C1104 103 1168 127 1302 69" stroke="#69E6FF" stroke-opacity="0.16" stroke-width="34"/>
+
+  <g transform="translate(86 78)">
+    <text x="0" y="34" fill="#8DFFB0" font-family="Consolas, Monaco, monospace" font-size="24" letter-spacing="0">MCP SERVER</text>
+    <text x="0" y="100" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="0">Codex CircuitPython</text>
+    <text x="0" y="164" fill="#FFFFFF" fill-opacity="0.92" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="0">Board Control</text>
+    <text x="2" y="218" fill="#B9D8E8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="25" letter-spacing="0">Deploy code, inspect files, read serial output, and soft-reset boards.</text>
+    <g transform="translate(0 258)">
+      <rect x="0" y="0" width="134" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="18" y="25" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17">Windows</text>
+      <rect x="150" y="0" width="104" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="168" y="25" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17">Linux</text>
+      <rect x="270" y="0" width="108" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="288" y="25" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17">macOS</text>
+      <rect x="394" y="0" width="150" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="412" y="25" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17">CircuitPython</text>
+    </g>
+  </g>
+
+  <g transform="translate(810 82)" filter="url(#glow)">
+    <path d="M92 54H280C297.673 54 312 68.3269 312 86V274C312 291.673 297.673 306 280 306H92C74.3269 306 60 291.673 60 274V86C60 68.3269 74.3269 54 92 54Z" fill="#102D3D" stroke="#8DFFB0" stroke-width="5"/>
+    <rect x="102" y="92" width="168" height="176" rx="16" fill="#173A4D" stroke="#69E6FF" stroke-opacity="0.7" stroke-width="3"/>
+    <circle cx="132" cy="122" r="10" fill="#FFD166"/>
+    <circle cx="240" cy="122" r="10" fill="#FF6B6B"/>
+    <circle cx="132" cy="238" r="10" fill="#69E6FF"/>
+    <circle cx="240" cy="238" r="10" fill="#8DFFB0"/>
+    <path d="M150 158H222M150 184H222M150 210H198" stroke="#B9D8E8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M60 125H18M60 164H18M60 203H18M60 242H18M354 125H312M354 164H312M354 203H312M354 242H312" stroke="url(#trace)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M186 54V18M225 54V18M147 54V18M186 342V306M225 342V306M147 342V306" stroke="url(#trace)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g opacity="0.96">
+    <path d="M673 207H817" stroke="url(#trace)" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 18"/>
+    <circle cx="690" cy="207" r="8" fill="#69E6FF"/>
+    <circle cx="744" cy="207" r="8" fill="#8DFFB0"/>
+    <circle cx="798" cy="207" r="8" fill="#FFD166"/>
+  </g>
+</svg>

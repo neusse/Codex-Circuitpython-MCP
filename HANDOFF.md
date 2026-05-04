@@ -22,6 +22,7 @@
 - `src/circuitpython_mcp/board_files.py` for root-confined text file reads/writes
 - `src/circuitpython_mcp/serial_tools.py` for serial read, interrupt, and soft reset
 - Pico-specific MCP tools: `pico_status`, `pico_deploy_code`, `pico_deploy_file`, `pico_reset`, `pico_serial_read`, `pico_serial_interrupt`, `pico_list_files`, `pico_read_file`
+- `docs/assets/circuitpython-mcp-banner.svg` for the GitHub README hero graphic
 - tests for file confinement behavior
 - `README.md`, `.gitignore`, and this handoff
 
