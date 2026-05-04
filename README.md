@@ -1,6 +1,6 @@
 # Codex CircuitPython MCP
 
-This project is a starter MCP server for giving Codex controlled access to local CircuitPython boards, especially on Windows where Thonny, USB serial devices, and `CIRCUITPY` drives are common parts of the workflow.
+This project is a starter MCP server for giving Codex controlled access to local CircuitPython boards, especially on Windows where USB serial devices and `CIRCUITPY` drives are common parts of the workflow.
 
 The first target is practical board support:
 
@@ -10,7 +10,7 @@ The first target is practical board support:
 - interrupt, reset, and read serial output from the board
 - provide a small MCP surface that can be connected to Codex or another MCP client
 
-The shared project chat was available only as the title `Codex Control Thonny Windows`; the conversation body was not exposed by the public page. This repo therefore starts from the implied goal and keeps the scope narrow until the missing details are pasted or otherwise made available.
+The shared project chat was available only as a title and generic metadata; the conversation body was not exposed by the public page. This repo therefore starts from the implied board-control goal and keeps the scope narrow until the missing details are pasted or otherwise made available.
 
 ## Setup
 
@@ -114,6 +114,6 @@ The file tools reject paths that resolve outside the board root. This keeps the 
 ## Next Work
 
 - confirm the exact workflow from the original chat
-- decide whether this should control Thonny directly, replace parts of the Thonny workflow, or only coordinate board files and serial REPL
+- decide whether this should stay focused on board files and serial control or grow additional workflow integrations
 - decide whether to add a guarded REPL command tool
 - add install notes for Codex MCP configuration once the server surface is stable
