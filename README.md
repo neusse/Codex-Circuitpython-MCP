@@ -1,8 +1,8 @@
 # Codex CircuitPython MCP
 
-This project is a starter MCP server for giving Codex controlled access to local CircuitPython boards, especially on Windows where USB serial devices and `CIRCUITPY` drives are common parts of the workflow.
+This project is a starter MCP server for giving Codex controlled access to local CircuitPython boards across Windows, Linux, and macOS.
 
-The first target is practical board support:
+The first target is practical board support across Windows, Linux, and macOS:
 
 - discover mounted `CIRCUITPY` drives
 - discover USB serial ports that may belong to CircuitPython boards
@@ -35,6 +35,18 @@ For development with the MCP Inspector:
 ```powershell
 uv run mcp dev src/circuitpython_mcp/server.py
 ```
+
+## Platform Support
+
+This is one MCP server with platform-specific board discovery adapters under `src/circuitpython_mcp/platforms`.
+
+| Platform | Drive discovery | Serial discovery |
+| --- | --- | --- |
+| Windows | Drive labels such as `G:\` with label `CIRCUITPY` | `pyserial`, usually `COM*` |
+| Linux | Mounts under `/media/$USER`, `/run/media/$USER`, or `/mnt` named `CIRCUITPY` | `pyserial`, usually `/dev/ttyACM*` or `/dev/ttyUSB*` |
+| macOS | Mounts under `/Volumes/CIRCUITPY` | `pyserial`, usually `/dev/cu.usbmodem*` |
+
+The MCP tool names stay the same on every platform. Only drive and serial discovery change underneath.
 
 ## MCP Tools
 
@@ -93,7 +105,7 @@ Compatibility aliases are also exposed:
 
 `list_circuitpython_drives`
 
-Returns mounted volumes that look like CircuitPython devices. On Windows this checks drive labels for `CIRCUITPY`. On other platforms it checks common removable-media mount locations.
+Returns mounted volumes that look like CircuitPython devices. Windows checks drive labels, Linux checks common removable-media mount locations, and macOS checks `/Volumes/CIRCUITPY`.
 
 `list_serial_ports`
 

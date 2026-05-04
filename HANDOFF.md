@@ -2,8 +2,8 @@
 
 ## Last Updated
 
-- Local: 2026-05-03 America/Los_Angeles
-- UTC: 2026-05-04
+- Local: 2026-05-03T18:03:03-07:00 America/Los_Angeles
+- UTC: 2026-05-04T01:03:03Z
 
 ## Current State
 
@@ -18,6 +18,7 @@
 - `pyproject.toml` using `uv`, `mcp[cli]`, and `pyserial`
 - `src/circuitpython_mcp/server.py` with FastMCP tools
 - `src/circuitpython_mcp/devices.py` for `CIRCUITPY` drive and serial-port discovery
+- `src/circuitpython_mcp/platforms/` for Windows, Linux, and macOS drive discovery adapters
 - `src/circuitpython_mcp/board_files.py` for root-confined text file reads/writes
 - `src/circuitpython_mcp/serial_tools.py` for serial read, interrupt, and soft reset
 - Pico-specific MCP tools: `pico_status`, `pico_deploy_code`, `pico_deploy_file`, `pico_reset`, `pico_serial_read`, `pico_serial_interrupt`, `pico_list_files`, `pico_read_file`
@@ -45,6 +46,16 @@ uv run python -c "from circuitpython_mcp.server import pico_status; print(pico_s
 ```
 
 Results: 4 tests passed, Ruff reported all checks passed, and `pico_status` imported and returned `drives`, `serial_ports`, and `boot_out`.
+
+Completed after adding Windows/Linux/macOS platform adapters:
+
+```powershell
+uv run pytest
+uv run ruff check .
+uv run python -c "from circuitpython_mcp.devices import list_circuitpython_drives, list_serial_ports; from circuitpython_mcp.platforms import get_drive_lister; print(get_drive_lister().__module__); print(list_circuitpython_drives()); print([port['device'] for port in list_serial_ports()])"
+```
+
+Results: 9 tests passed, Ruff reported all checks passed, Windows adapter selected on this machine, and the current board was still detected at `G:\` with serial `COM12`.
 
 ## Known Gaps
 
