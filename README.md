@@ -38,6 +38,23 @@ uv run mcp dev src/circuitpython_mcp/server.py
 
 ## MCP Tools
 
+Quick inventory:
+
+| Tool | Short description |
+| --- | --- |
+| `pico_status` | Show detected board drives, serial ports, and board boot information. |
+| `pico_deploy_code` | Replace `code.py` on the CircuitPython drive. |
+| `pico_deploy_file` | Write a named UTF-8 file to the CircuitPython drive. |
+| `pico_reset` | Soft-reset the board over serial with Ctrl-C/Ctrl-D. |
+| `pico_serial_read` | Read serial output for a short time window. |
+| `pico_serial_interrupt` | Send Ctrl-C to stop the running board program. |
+| `pico_list_files` | List files and directories on the CircuitPython drive. |
+| `pico_read_file` | Read a UTF-8 file from the CircuitPython drive. |
+| `list_circuitpython_drives` | Compatibility alias to list mounted `CIRCUITPY` drives. |
+| `list_serial_ports` | Compatibility alias to list local serial ports. |
+| `read_board_file` | Compatibility alias to read a board file by explicit root. |
+| `write_board_file` | Compatibility alias to write a board file by explicit root. |
+
 These are the Pico-focused tools expected from the original project direction:
 
 `pico_status`
