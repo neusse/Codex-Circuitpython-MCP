@@ -2,8 +2,8 @@
 
 ## Last Updated
 
-- Local: 2026-05-03T18:03:03-07:00 America/Los_Angeles
-- UTC: 2026-05-04T01:03:03Z
+- Local: 2026-05-03T18:47:53-07:00 America/Los_Angeles
+- UTC: 2026-05-04T01:47:53Z
 
 ## Current State
 
@@ -23,6 +23,7 @@
 - `src/circuitpython_mcp/serial_tools.py` for serial read, interrupt, and soft reset
 - Pico-specific MCP tools: `pico_status`, `pico_deploy_code`, `pico_deploy_file`, `pico_reset`, `pico_serial_read`, `pico_serial_interrupt`, `pico_list_files`, `pico_read_file`
 - `docs/assets/circuitpython-mcp-banner.svg` for the GitHub README hero graphic
+- README install instructions for registering the server with `codex mcp add`
 - tests for file confinement behavior
 - `README.md`, `.gitignore`, and this handoff
 
@@ -62,11 +63,12 @@ Results: 9 tests passed, Ruff reported all checks passed, Windows adapter select
 
 - The original chat contents need to be pasted or exported if there were specific design decisions beyond the title.
 - No arbitrary serial REPL command tool is included yet. That needs explicit safety rules because it can change board state.
-- No Codex MCP client config has been added yet.
+- The README now documents Codex MCP client setup, but this machine-local config still has to be run by each user on each machine.
 
 ## Immediate Resume Steps
 
 1. Run `uv sync`.
 2. Run `uv run pytest`.
-3. Connect a CircuitPython board and verify the `pico_*` tools through MCP Inspector.
-4. Decide whether the next control layer should include a guarded serial REPL command tool or Thonny automation/integration.
+3. Run `codex mcp add circuitpython-pico -- uv --directory "<repo path>" run circuitpython-mcp` on any machine that should expose the MCP tools.
+4. Connect a CircuitPython board and verify the `pico_*` tools through MCP Inspector or a new Codex session.
+5. Decide whether the next control layer should include a guarded serial REPL command tool or workflow integration.

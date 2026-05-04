@@ -31,9 +31,50 @@ The shared project chat was available only as a title and generic metadata; the 
 
 ## Setup
 
+Clone the repo, enter the project folder, and install dependencies:
+
 ```powershell
+git clone https://github.com/neusse/Codex-Circuitpython-MCP.git
+cd Codex-Circuitpython-MCP
 uv sync
 ```
+
+On macOS or Linux, the same commands work in a shell with `git` and `uv` installed:
+
+```bash
+git clone https://github.com/neusse/Codex-Circuitpython-MCP.git
+cd Codex-Circuitpython-MCP
+uv sync
+```
+
+## Install In Codex
+
+Register this server with Codex as a local stdio MCP server. Run the command from the repo root after `uv sync`.
+
+Windows PowerShell:
+
+```powershell
+codex mcp add circuitpython-pico -- uv --directory "$PWD" run circuitpython-mcp
+```
+
+macOS or Linux:
+
+```bash
+codex mcp add circuitpython-pico -- uv --directory "$(pwd)" run circuitpython-mcp
+```
+
+Verify the Codex MCP entry:
+
+```powershell
+codex mcp list
+codex mcp get circuitpython-pico
+```
+
+Restart Codex or start a new Codex session after adding the server. The tools should appear as `pico_status`, `pico_deploy_code`, `pico_deploy_file`, `pico_reset`, `pico_serial_read`, `pico_serial_interrupt`, `pico_list_files`, and `pico_read_file`.
+
+Only one process can own the board serial port at a time. Close other serial monitors before using serial tools such as `pico_reset` or `pico_serial_read`.
+
+## Development
 
 Run tests:
 
