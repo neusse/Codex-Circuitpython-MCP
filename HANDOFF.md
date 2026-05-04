@@ -19,6 +19,8 @@
 - `src/circuitpython_mcp/server.py` with FastMCP tools
 - `src/circuitpython_mcp/devices.py` for `CIRCUITPY` drive and serial-port discovery
 - `src/circuitpython_mcp/board_files.py` for root-confined text file reads/writes
+- `src/circuitpython_mcp/serial_tools.py` for serial read, interrupt, and soft reset
+- Pico-specific MCP tools: `pico_status`, `pico_deploy_code`, `pico_deploy_file`, `pico_reset`, `pico_serial_read`, `pico_serial_interrupt`, `pico_list_files`, `pico_read_file`
 - tests for file confinement behavior
 - `README.md`, `.gitignore`, and this handoff
 
@@ -34,15 +36,25 @@ uv run ruff check .
 
 Results: dependency sync completed, 4 tests passed, and Ruff reported all checks passed.
 
+Completed after adding Pico-specific tools:
+
+```powershell
+uv run pytest
+uv run ruff check .
+uv run python -c "from circuitpython_mcp.server import pico_status; print(pico_status().keys())"
+```
+
+Results: 4 tests passed, Ruff reported all checks passed, and `pico_status` imported and returned `drives`, `serial_ports`, and `boot_out`.
+
 ## Known Gaps
 
 - The original chat contents need to be pasted or exported if there were specific design decisions beyond the title.
-- No serial REPL write/reset tools are included yet. Those need explicit safety rules because they can change board state.
+- No arbitrary serial REPL command tool is included yet. That needs explicit safety rules because it can change board state.
 - No Codex MCP client config has been added yet.
 
 ## Immediate Resume Steps
 
 1. Run `uv sync`.
 2. Run `uv run pytest`.
-3. Connect a CircuitPython board and verify `list_circuitpython_drives` and `list_serial_ports` through MCP Inspector.
-4. Decide the next control layer: file sync only, serial REPL control, or Thonny automation/integration.
+3. Connect a CircuitPython board and verify the `pico_*` tools through MCP Inspector.
+4. Decide whether the next control layer should include a guarded serial REPL command tool or Thonny automation/integration.
